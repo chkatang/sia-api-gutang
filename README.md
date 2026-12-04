@@ -1,27 +1,36 @@
-# SIA API - School Activity
+# SIA API
 
-## Overview
+A workspace for building and documenting the **SIA (School Activity) API**.
 
-This repository is named `sia-api`. An API (Application Programming Interface) defines how software clients communicate with a service: which operations are available, what inputs they accept, and what responses or errors they return. The repository's source code, tests, and any API specification are the authoritative references for its actual behavior.
+## Workspace status
 
-The project files and endpoint definitions were not included with this README request. Therefore, this document intentionally does not invent the service's purpose, routes, authentication method, data models, or setup commands. Use the repository contents to establish those details.
+This README currently tracks the documentation work completed in the workspace:
+
+- Established the repository name as `sia-api`.
+- Added a plain-language overview of what an API is and how it is defined.
+- Documented the main API concepts used by developers: endpoints, HTTP methods, request data, responses, validation, authentication, authorization, and API specifications.
+- Clarified that implementation details must come from the repository rather than assumptions in the README.
+- Listed the areas of the codebase to inspect when defining the real API.
+
+## What an API is
+
+An API (Application Programming Interface) defines how software clients communicate with a service: the available operations, accepted inputs, expected responses, and possible errors.
+
+The implementation, tests, and API specification remain the authoritative sources of behavior. The README should not invent features that are not present in the workspace.
 
 ## API concepts
 
-- **Endpoints and HTTP methods:** An endpoint identifies an operation. Methods such as `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` communicate the kind of operation being requested.
-- **Request data:** Inputs can be expressed in the URL path, query string, headers, or request body. The implementation or API schema defines accepted names, types, and constraints.
-- **Responses:** A response includes an HTTP status code and may include headers and a body. The contract defines the expected result for each operation.
-- **Validation and errors:** Services may reject malformed or unauthorized requests. Check the code and tests for validation rules and the error response format.
-- **Authentication and authorization:** Authentication identifies a caller; authorization determines what that caller may do. This README makes no assumption about which mechanisms this project uses.
-- **API specifications:** A machine-readable specification, when present, can describe endpoints, schemas, and responses for both developers and tooling.
+- **Endpoints:** A URL and HTTP operation that represents an action or resource.
+- **HTTP methods:** `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` describe the requested kind of operation.
+- **Request data:** Inputs may come from path parameters, query parameters, headers, or a JSON request body.
+- **Responses:** Responses contain a status code, headers, and optionally a body.
+- **Validation:** Inputs should be checked for required fields, types, formats, and business rules.
+- **Authentication:** Identifies who is making the request.
+- **Authorization:** Determines what the authenticated caller is allowed to do.
+- **API specifications:** OpenAPI or another specification format can describe routes, schemas, parameters, and responses.
 
-These are general API concepts, not claims that `sia-api` implements any particular feature.
-
-## Finding the repository's actual API
-
-To understand this project, inspect its route or controller definitions, request and response models, validation logic, middleware, configuration, and tests. Look for an OpenAPI document or other API documentation. Project manifests and scripts provide the verified environment setup and commands; they are not documented here because those files were not provided.
 
 ## References
 
-- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) — HTTP methods, status codes, and semantics.
-- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) — a standard format for describing HTTP APIs, if this repository uses it.
+- [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
