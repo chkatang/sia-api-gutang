@@ -1,4 +1,4 @@
-# SIA API — A Comprehensive Introduction to This Repository, Its Service Interface, HTTP API Concepts, and How to Find the Authoritative Routes, Schemas, Authentication Rules, and Usage Guidance
+# SIA API - School Activity
 
 ## Overview
 
