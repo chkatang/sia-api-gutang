@@ -1,36 +1,97 @@
 # SIA API
 
-A workspace for building and documenting the **SIA (School Activity) API**.
+A middleware API for the SIA (School Activity) application, built with Express and Supabase.
 
-## Workspace status
+## Features
 
-This README currently tracks the documentation work completed in the workspace:
+- Express HTTP server
+- Cross-origin request support through CORS
+- JSON request parsing
+- Health check endpoint
+- Supabase configuration
+- Order request validation
+- PostgreSQL schemas for items, orders, and order items
 
-- Established the repository name as `sia-api`.
-- Added a plain-language overview of what an API is and how it is defined.
-- Documented the main API concepts used by developers: endpoints, HTTP methods, request data, responses, validation, authentication, authorization, and API specifications.
-- Clarified that implementation details must come from the repository rather than assumptions in the README.
-- Listed the areas of the codebase to inspect when defining the real API.
+## Requirements
 
-## What an API is
+- Node.js
+- npm
+- A Supabase project
 
-An API (Application Programming Interface) defines how software clients communicate with a service: the available operations, accepted inputs, expected responses, and possible errors.
+## Installation
 
-The implementation, tests, and API specification remain the authoritative sources of behavior. The README should not invent features that are not present in the workspace.
+```powershell
+npm install
+```
 
-## API concepts
+Create a `.env` file in the project root:
 
-- **Endpoints:** A URL and HTTP operation that represents an action or resource.
-- **HTTP methods:** `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` describe the requested kind of operation.
-- **Request data:** Inputs may come from path parameters, query parameters, headers, or a JSON request body.
-- **Responses:** Responses contain a status code, headers, and optionally a body.
-- **Validation:** Inputs should be checked for required fields, types, formats, and business rules.
-- **Authentication:** Identifies who is making the request.
-- **Authorization:** Determines what the authenticated caller is allowed to do.
-- **API specifications:** OpenAPI or another specification format can describe routes, schemas, parameters, and responses.
+```env
+PORT=3000
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+```
 
+Never commit the `.env` file or expose the Supabase service-role key to clients.
+
+## Running the API
+
+```powershell
+node server.js
+```
+
+The server listens on `PORT` from `.env`, or port `3000` when `PORT` is not set.
+
+## API endpoints
+
+### Health check
+
+```http
+GET /api/health
+```
+
+Response:
+
+```json
+{
+  "status": "OK",
+  "message": "SIA Gutang Middleware Operational",
+  "timestamp": "2026-12-09T13:27:35.213Z"
+}
+```
+
+## Database
+
+The SQL scripts in [`sql/`](sql/) define the Supabase tables:
+
+- [`items.sql`](sql/items.sql) creates `public.items`.
+- [`orders.sql`](sql/orders.sql) creates `public.orders`.
+- [`order_items.sql`](sql/order_items.sql) creates `public.order_items`.
+
+The schemas include UUID primary keys, timestamps, foreign-key relationships, and checks for non-negative prices, non-negative stock, positive quantities, and valid order statuses.
+
+## Order validation
+
+[`validateCreateOrder.js`](src/dto/validateCreateOrder.js) validates create-order payloads with these rules:
+
+- `customerID` is required.
+- `items` must be a non-empty array.
+- Every item must include `itemID`.
+- Every quantity must be a positive integer.
+
+## Project structure
+
+```text
+server.js                         Express application entry point
+src/config/supabaseClient.js      Supabase client configuration
+src/dto/validateCreateOrder.js    Create-order payload validation
+sql/items.sql                     Items table definition
+sql/orders.sql                    Orders table definition
+sql/order_items.sql               Order-items table definition
+```
 
 ## References
 
+- [Express 5 documentation](https://expressjs.com/)
+- [Supabase JavaScript documentation](https://supabase.com/docs/reference/javascript)
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
-- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
