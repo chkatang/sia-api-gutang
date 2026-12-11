@@ -18,5 +18,12 @@ function validateCreateOrder(payload) {
                 errors.push(`Item ${index + 1} quantity must be a positive integer.`);
             }
         });
-    } 
+    }
+    // return an output when this function or method is called
+    return {
+        isValid: errors.length === 0,
+        errors,
+    };
 }
+
+module.exports = { validateCreateOrder };
