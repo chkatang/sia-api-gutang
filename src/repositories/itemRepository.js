@@ -28,3 +28,8 @@ async function getItemById(itemID) {
     }
     return data;
 }
+
+module.exports = { 
+    getAllItems,
+    getItemById,
+};
