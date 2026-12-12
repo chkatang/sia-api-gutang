@@ -3,9 +3,10 @@ const supabase = require('../config/supabaseClient');
 // function to get all orders from the database
 async function getAllOrders() {
     const { data, error } = await supabase
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: true })
+        .order("status  ", { ascending: true });
 // error handling to throw an error if there is an issue with the database query
     if (error) {
         throw error;
@@ -15,9 +16,9 @@ async function getAllOrders() {
 // function to get an order by its ID from the database
 async function getOrderById(orderID) {
     const { data, error } = await supabase
-        .from('orders')
-        .select('*')
-        .eq('orderID', orderID)
+        .from("orders")
+        .select("*")
+        .eq("orderID", orderID)
         .single();
 // error handling which returns null if the order is not found, otherwise throws an error
     if (error) {
