@@ -1,3 +1,4 @@
+// Christhan Jophet K. Gutang       BSIT2-B1
 function validateCreateOrder(payload) {
     const errors = [];
     // customerID validation

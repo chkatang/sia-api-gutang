@@ -1,4 +1,4 @@
-// connecting to celestia
+// Christhan Jophet K. Gutang       BSIT2-B1
 const supabase = require('../config/supabaseClient');
 // function to get all orders from the database
 async function getAllOrders() {
